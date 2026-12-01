@@ -204,8 +204,8 @@ placeholders need ARB metadata the tool does not write yet.
 
 ### CI
 
-`.github/workflows/ci.yml` runs on every pull request to `main` and on
-every push to `main`, with Flutter 3.38.5. The branch protection of
+`.github/workflows/ci.yml` runs on every pull request to `develop` or `main` and on
+every push to either, with Flutter 3.38.5. The branch protection of
 `main` requires seven checks: the four jobs below (`Analyze`, `Test`,
 `Contracts`, `Android build`) and the flow checks `flow / failing-first`,
 `flow / test-lock`, and `gate / risk-gate`. Never require the skipped
