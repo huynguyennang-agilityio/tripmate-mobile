@@ -6,7 +6,7 @@
 **Machine:** Mac 2\
 **Spec:** [EPIC-11 spec](https://github.com/huynguyennang-agilityio/tripmate-docs/blob/main/docs/specs/epic-11/spec.md)\
 **Status:** Proposed\
-**Version:** 1.0
+**Version:** 1.1
 
 The tasks of EPIC-11 in this repository, in the order they start. Each task holds everything its Trello card will say ([development-flow.md](https://github.com/huynguyennang-agilityio/tripmate-docs/blob/main/docs/development-flow.md), section 1). The behaviour, the design, the order of the cards across repositories, and the checkpoints are in the spec, section 6.
 
@@ -103,7 +103,7 @@ ARB files generated from the pinned contracts version; the generated `dart-dio` 
 | Case | Kind | Given | Expected | Level |
 |------|------|-------|----------|-------|
 | MF2-1 | Main | Built with `API_MODE=mock` | The test screen shows the example of `GET /v1/health` from the pinned contract | S |
-| MF2-2 | Main | The `dev` flavor against the local stack | The test screen shows the real answer | M |
+| MF2-2 | Main | The `dev` flavor, whose API base address is dev | The test screen shows the real answer from dev | M |
 | MF2-3 | Main | Any request | It carries `X-Device-Id`, the same value after the app restarts | U |
 | MF2-4 | Main | A create request that is retried | Both attempts carry the same `Idempotency-Key` | U |
 | MF2-5 | Edge | An operation whose contract has no example, in mock mode | The interceptor fails with the operation's name; it returns no made-up data | U |
@@ -113,7 +113,7 @@ ARB files generated from the pinned contracts version; the generated `dart-dio` 
 
 **Manual checks**
 
-- [ ] MF2-2: The `dev` flavor against the local stack → The test screen shows the real answer
+- [ ] MF2-2: The `dev` flavor, whose API base address is dev → The test screen shows the real answer from dev
 - [ ] Checkpoint: Together with CT2 and the other client: a stub route becomes a draft tag, and the test screen on Web and on Mobile shows its example in mock mode. EPIC-01 can start with B0.
 
 ## Version History
@@ -121,3 +121,4 @@ ARB files generated from the pinned contracts version; the generated `dart-dio` 
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0 | 2026-11-25 | First version: the 2 tasks of EPIC-11 in this repository, moved from the EPIC-11 spec, sections 6 and 7, with scope, what each leaves out, the reason for its risk level, and its manual checks. The skeleton tasks write four agent roles, as development-flow.md now says. |
+| 1.1 | 2026-12-01 | MF2-2 checks the `dev` flavor against dev instead of the local stack, since Mac 2 runs no backend (EPIC-11 spec 3.13). |
